@@ -1,0 +1,29 @@
+.fallback {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-xl);
+  background: var(--color-deluge-light);
+  color: var(--color-white);
+  font-family: var(--font-body);
+  text-align: center;
+}
+
+.fallbackInner {
+  max-width: 520px;
+}
+
+.fallbackTitle {
+  margin: 0 0 var(--space-md);
+  font-size: var(--font-size-3xl);
+  line-height: var(--line-height-tight);
+  font-weight: 800;
+}
+
+.fallbackText {
+  margin: 0;
+  color: var(--color-white-80);
+  font-size: var(--font-size-lg);
+  line-height: var(--line-height-normal);
+}

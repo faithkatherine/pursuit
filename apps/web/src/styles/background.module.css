@@ -1,0 +1,30 @@
+.gradientBackground {
+  min-height: 100vh;
+  position: relative;
+  background-color: var(--color-deluge-light);
+  color: var(--color-white);
+}
+
+.gradientBackground::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse 80% 60% at 15% 10%,
+      var(--color-french-pink) 0%,
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse 80% 60% at 85% 10%,
+      var(--color-deluge-light) 0%,
+      transparent 60%
+    );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.gradientBackground > * {
+  position: relative;
+  z-index: 1;
+}

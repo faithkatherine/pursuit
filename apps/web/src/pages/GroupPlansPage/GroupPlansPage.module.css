@@ -1,0 +1,44 @@
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-bottom: var(--space-xl);
+  border-bottom: 2px solid var(--color-white-80);
+}
+
+.tabButton {
+  min-height: 52px;
+  border: 0;
+  background: transparent;
+  color: var(--color-white);
+  cursor: pointer;
+  font: inherit;
+  font-size: var(--font-size-lg);
+  line-height: var(--line-height-normal);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.tabButtonActive {
+  color: var(--color-black);
+  box-shadow: inset 0 -4px 0 var(--color-black);
+}
+
+.tabButton:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 3px;
+}
+
+.list {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.stateText {
+  margin: var(--space-5xl) auto;
+  max-width: 420px;
+  color: var(--color-white-80);
+  text-align: center;
+  font-size: var(--font-size-lg);
+  line-height: var(--line-height-normal);
+}

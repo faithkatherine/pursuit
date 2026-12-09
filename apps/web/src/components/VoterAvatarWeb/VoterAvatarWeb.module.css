@@ -1,0 +1,77 @@
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.stack {
+  display: flex;
+  align-items: center;
+}
+
+.avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  margin-left: -8px;
+  border: 2px solid var(--glass-border);
+  flex-shrink: 0;
+  color: var(--color-white);
+  font-size: 11px;
+  line-height: var(--line-height-snug);
+  font-weight: 600;
+}
+
+.avatar:first-child {
+  margin-left: 0;
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.purple {
+  background: var(--color-deluge);
+}
+
+.pink {
+  background: var(--color-french-pink);
+}
+
+.teal {
+  background: var(--color-forest);
+}
+
+.amber {
+  background: var(--color-mustard);
+}
+
+.coral {
+  background: var(--color-terracotta);
+}
+
+.fallback {
+  background: var(--color-deluge);
+}
+
+.count,
+.empty {
+  margin: 0;
+  color: var(--color-white-65);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-normal);
+}
+
+.overflow {
+  margin-left: var(--space-xs);
+  color: var(--color-white);
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-snug);
+  font-weight: 600;
+}

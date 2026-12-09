@@ -1,0 +1,134 @@
+.stackShell {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+.cardStack {
+  position: relative;
+  height: 420px;
+}
+
+.stackCard {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: var(--radius-2xl);
+  background: var(--color-deep-charcoal);
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.stackCard[data-position="2"] {
+  transform: rotate(-5deg) translateX(-12px) translateY(-12px) scale(0.92);
+  opacity: 0.5;
+  z-index: 1;
+}
+
+.stackCard[data-position="1"] {
+  transform: rotate(-2.5deg) translateX(-4px) translateY(-6px) scale(0.96);
+  opacity: 0.75;
+  z-index: 2;
+}
+
+.stackCard[data-position="0"] {
+  transform: none;
+  opacity: 1;
+  z-index: 3;
+}
+
+.cardImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.imageFallback {
+  display: flex;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-deluge);
+  color: var(--color-white-80);
+  font-size: var(--font-size-4xl);
+  line-height: var(--line-height-tight);
+}
+
+.cardOverlay {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-2xl);
+  background: linear-gradient(transparent, var(--color-black-87));
+}
+
+.cardTitle {
+  margin: 0;
+  color: var(--color-white);
+  font-size: var(--font-size-3xl);
+  line-height: var(--line-height-tight);
+  font-weight: 800;
+}
+
+.cardMeta {
+  margin: 0;
+  color: var(--color-white-80);
+  font-size: var(--font-size-lg);
+  line-height: var(--line-height-normal);
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-md);
+}
+
+.controlButton {
+  min-width: 64px;
+  min-height: 56px;
+  padding: 0 var(--space-xl);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-white);
+  color: var(--color-deluge);
+  cursor: pointer;
+  font: inherit;
+  font-size: var(--font-size-2xl);
+  line-height: var(--line-height-snug);
+  font-weight: 800;
+}
+
+.primaryButton {
+  background: var(--color-deluge);
+  color: var(--color-white);
+}
+
+.controlButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.controlButton:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 3px;
+}
+
+.progress {
+  margin: 0;
+  color: var(--color-white-80);
+  text-align: center;
+  font-size: var(--font-size-md);
+  line-height: var(--line-height-normal);
+}
+
+@media (max-width: 767px) {
+  .cardStack {
+    height: 360px;
+  }
+
+  .cardTitle {
+    font-size: var(--font-size-2xl);
+  }
+}

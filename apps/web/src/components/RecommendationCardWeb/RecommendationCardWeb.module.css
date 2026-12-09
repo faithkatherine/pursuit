@@ -1,0 +1,310 @@
+.card {
+  position: relative;
+  display: flex;
+  width: 100%;
+  max-width: 360px;
+  flex-direction: column;
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--color-deluge);
+  color: var(--color-white);
+  cursor: pointer;
+  font-family: var(--font-body);
+  overflow: visible;
+  padding: 0;
+  text-align: left;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.card:hover {
+  box-shadow: var(--shadow-card);
+  transform: translateY(-4px);
+}
+
+.card:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 3px;
+}
+
+.frosted {
+  background: transparent;
+}
+
+.frosted::before {
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  content: "";
+}
+
+.variantTalksAndIdeas {
+  background: var(--color-parchment);
+  color: var(--color-thunder);
+}
+
+.variantWorkshopsAndClasses {
+  background: var(--color-linen);
+  color: var(--color-thunder);
+}
+
+.variantConcertsAndNightlife {
+  background: var(--color-midnight-blue);
+  color: var(--color-white);
+}
+
+.variantCultureAndArts {
+  background: var(--color-mist-lavender);
+  color: var(--color-thunder);
+}
+
+.variantOutdoorsAndActive {
+  background: var(--color-sage-mist);
+  color: var(--color-thunder);
+}
+
+.variantFoodAndDrink {
+  background: var(--color-peach-veil);
+  color: var(--color-thunder);
+}
+
+.variantMarketsAndPopups {
+  background: var(--color-mustard-cream);
+  color: var(--color-thunder);
+}
+
+.variantTravel {
+  background: var(--color-sky-mist);
+  color: var(--color-thunder);
+}
+
+.saveButtonOuter {
+  position: absolute;
+  top: -9px;
+  right: -9px;
+  z-index: 3;
+  display: flex;
+  width: 77px;
+  height: 77px;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-white);
+  cursor: pointer;
+  padding: 0;
+}
+
+.saveButtonOuter:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 3px;
+}
+
+.heartIcon {
+  color: var(--color-deluge);
+  font-size: 31px;
+  line-height: 1;
+}
+
+.variantTalksAndIdeas .heartIcon {
+  color: var(--color-leather);
+}
+
+.variantWorkshopsAndClasses .heartIcon {
+  color: var(--color-tannin);
+}
+
+.variantConcertsAndNightlife .heartIcon {
+  color: var(--color-white);
+  text-shadow: 0 0 0 var(--color-midnight-blue);
+}
+
+.variantCultureAndArts .heartIcon {
+  color: var(--color-deluge);
+}
+
+.variantOutdoorsAndActive .heartIcon {
+  color: var(--color-forest);
+}
+
+.variantFoodAndDrink .heartIcon {
+  color: var(--color-terracotta);
+}
+
+.variantMarketsAndPopups .heartIcon {
+  color: var(--color-gold-olive);
+}
+
+.variantTravel .heartIcon {
+  color: var(--color-deep-horizon);
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+}
+
+.imageWrapper {
+  position: relative;
+  aspect-ratio: 1.7543859649;
+  margin: 19px;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: var(--color-white-05);
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.2s ease;
+}
+
+.card:hover .image {
+  transform: scale(1.05);
+}
+
+.priceBadge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 1;
+  border-radius: var(--radius-xl);
+  background: rgba(0, 0, 0, 0.5);
+  color: var(--color-white);
+  padding: 5px 12px;
+}
+
+.variantTalksAndIdeas .priceBadge {
+  background: var(--color-parchment-deep);
+  color: var(--color-leather);
+}
+
+.variantWorkshopsAndClasses .priceBadge {
+  background: var(--color-bare-blush);
+  color: var(--color-tannin);
+}
+
+.variantConcertsAndNightlife .priceBadge {
+  background: var(--color-white-80);
+  color: var(--color-white);
+}
+
+.variantCultureAndArts .priceBadge {
+  background: var(--color-mist-lavender);
+  color: var(--color-deluge);
+}
+
+.variantOutdoorsAndActive .priceBadge {
+  background: var(--color-sage);
+  color: var(--color-forest);
+}
+
+.variantFoodAndDrink .priceBadge {
+  background: var(--color-shilo);
+  color: var(--color-terracotta);
+}
+
+.variantMarketsAndPopups .priceBadge {
+  background: var(--color-mustard);
+  color: var(--color-gold-olive);
+}
+
+.variantTravel .priceBadge {
+  background: var(--color-sky-dust);
+  color: var(--color-deep-horizon);
+}
+
+.frosted .priceBadge,
+.frosted .dateBadge {
+  background: rgba(0, 0, 0, 0.35);
+  color: var(--color-white);
+}
+
+.priceText {
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  line-height: var(--line-height-snug);
+}
+
+.dateBadge {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-top-left-radius: var(--radius-md);
+  background: var(--color-white);
+  color: var(--color-black);
+  padding: 6px 12px;
+}
+
+.dateBadgeLabel {
+  font-size: var(--font-size-xs);
+  font-weight: 500;
+  line-height: var(--line-height-snug);
+  opacity: 0.7;
+}
+
+.dateBadgeValue {
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  line-height: var(--line-height-snug);
+}
+
+.textContent {
+  padding: 2px 14px 14px;
+}
+
+.eventName {
+  margin: 0 0 2px;
+  color: inherit;
+  font-family: var(--font-body);
+  font-size: var(--font-size-md);
+  font-weight: 700;
+  line-height: var(--line-height-snug);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--color-white);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  line-height: var(--line-height-normal);
+  opacity: 0.7;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hasVariant .subtitle {
+  color: var(--color-aluminium);
+  opacity: 1;
+}
+
+.variantConcertsAndNightlife .subtitle {
+  color: var(--color-white-80);
+}
+
+.frosted .eventName {
+  color: var(--color-white);
+}
+
+.frosted .subtitle {
+  color: var(--color-white);
+  opacity: 0.75;
+}
+
+@media (max-width: 599px) {
+  .card {
+    max-width: none;
+  }
+}

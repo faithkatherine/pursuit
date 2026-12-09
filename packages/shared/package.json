@@ -1,0 +1,9 @@
+{
+  "name": "@pursuit/shared",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "type-check": "tsc --noEmit --strict",
+    "codegen": "graphql-codegen --config codegen.ts"
+  }
+}

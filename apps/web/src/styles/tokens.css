@@ -1,0 +1,129 @@
+:root {
+  --color-prim: rgb(248, 243, 248);
+  --color-thunder: rgb(63, 50, 61);
+  --color-leather: rgb(150, 116, 89);
+  --color-aluminium: rgb(166, 168, 177);
+  --color-careys-pink: rgb(215, 166, 165);
+  --color-french-pink: rgb(255, 110, 154);
+  --french-pink: rgb(255, 110, 154);
+  --color-shilo: rgb(232, 181, 176);
+  --color-silver-sand: rgb(199, 201, 204);
+  --color-rose-fog: rgb(234, 192, 197);
+  --color-bare-blush: rgb(212, 169, 157);
+  --color-bare-blush-50: rgba(212, 169, 157, 0.5);
+  --color-deluge: rgb(124, 92, 156);
+  --color-deluge-light: rgb(134, 102, 166);
+  --color-purple: rgba(168, 85, 247, 0.5);
+  --color-light-purple: rgb(109, 40, 217);
+  --color-ube: rgb(139, 127, 188);
+  --color-ube-50: rgba(139, 127, 188, 0.5);
+  --color-black: rgb(0, 0, 0);
+  --color-black-87: rgba(0, 0, 0, 0.87);
+  --color-white: rgb(255, 255, 255);
+  --color-white-02: rgba(255, 255, 255, 0.2);
+  --color-white-05: rgba(255, 255, 255, 0.05);
+  --color-white-50: rgba(255, 255, 255, 0.5);
+  --color-white-65: rgba(255, 255, 255, 0.65);
+  --color-white-80: rgba(255, 255, 255, 0.8);
+  --color-ghost-white: rgb(250, 247, 252);
+  --color-light-blue: rgb(107, 78, 255);
+  --color-granite-gray: rgb(102, 102, 102);
+  --color-gray: rgb(128, 128, 128);
+  --color-midnight-blue: #1a1a2e;
+  --color-dark-navy: #16213e;
+  --color-deep-charcoal: #0f0f23;
+  --color-parchment: rgb(245, 240, 230);
+  --color-parchment-deep: rgb(232, 222, 200);
+  --color-linen: rgb(242, 232, 220);
+  --color-tannin: rgb(107, 74, 42);
+  --color-mist-lavender: rgb(244, 240, 248);
+  --color-sage-mist: rgb(234, 239, 227);
+  --color-sage: rgb(184, 201, 168);
+  --color-forest: rgb(59, 90, 44);
+  --color-peach-veil: rgb(245, 232, 224);
+  --color-terracotta: rgb(139, 74, 42);
+  --color-mustard-cream: rgb(240, 232, 212);
+  --color-mustard: rgb(212, 184, 90);
+  --color-gold-olive: rgb(107, 90, 26);
+  --color-sky-mist: rgb(224, 232, 240);
+  --color-sky-dust: rgb(168, 196, 216);
+  --color-deep-horizon: rgb(42, 74, 107);
+  --color-purple-accent: rgb(124, 92, 156);
+  --color-focus-ring: rgb(109, 40, 217);
+  --pursuit-purple: #7C5C9C;
+  --pursuit-rose: #E8B5B0;
+  --pursuit-sage: #B8C9A8;
+  --pursuit-warm-bg: #FCF9F6;
+  --pursuit-mist: #EDE8F5;
+  --pursuit-pale-rose: rgba(232, 181, 176, 0.18);
+  --pursuit-rose-band: #F5EDE8;
+  --pursuit-plans-bg: #F8F5F2;
+  --pursuit-text-primary: #1A1A2E;
+  --pursuit-text-muted: #8A7F7A;
+  --pursuit-border: #E0D5CC;
+  --explore-primary: rgb(102, 83, 130);
+  --explore-background: rgb(252, 249, 246);
+  --explore-on-surface: rgb(28, 28, 26);
+  --explore-on-surface-variant: rgb(74, 69, 78);
+  --explore-surface-low: rgb(246, 243, 240);
+  --explore-surface: rgb(240, 237, 234);
+  --explore-surface-highest: rgb(229, 226, 223);
+  --explore-outline: rgb(203, 196, 207);
+  --explore-primary-fixed: rgb(236, 220, 255);
+  --explore-tertiary: rgb(145, 70, 58);
+  --explore-success: rgb(45, 106, 79);
+
+  --font-body: "Work Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-heading: "Poppins", var(--font-body);
+  --font-size-xs: 12px;
+  --font-size-sm: 14px;
+  --font-size-md: 16px;
+  --font-size-lg: 18px;
+  --font-size-xl: 20px;
+  --font-size-2xl: 24px;
+  --font-size-3xl: 30px;
+  --font-size-4xl: 36px;
+  --font-size-5xl: 48px;
+
+  --line-height-tight: 1.25;
+  --line-height-snug: 1.375;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.625;
+
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-base: 16px;
+  --space-lg: 20px;
+  --space-xl: 24px;
+  --space-2xl: 32px;
+  --space-3xl: 40px;
+  --space-4xl: 48px;
+  --space-5xl: 64px;
+
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 24px;
+  --radius-3xl: 32px;
+  --radius-pill: 9999px;
+
+  /* TOKEN CONFLICT: existing --glass-bg is rgba(255, 255, 255, 0.18); handoff specifies rgba(255,255,255,0.12). Existing value preserved. */
+  --glass-bg: rgba(255, 255, 255, 0.18);
+  /* TOKEN CONFLICT: existing --glass-border is rgba(255, 255, 255, 0.35); handoff specifies rgba(255,255,255,0.18). Existing value preserved. */
+  --glass-border: rgba(255, 255, 255, 0.35);
+  /* TOKEN CONFLICT: existing --glass-blur is blur(24px); handoff specifies blur(20px). Existing value preserved. */
+  --glass-blur: blur(24px);
+  /* TOKEN CONFLICT: existing --scrim-bg is rgba(15, 15, 35, 0.55); handoff modal overlay specifies rgba(10,4,20,0.55). Existing value preserved. */
+  --scrim-bg: rgba(15, 15, 35, 0.55);
+  --modal-overlay: rgba(10, 4, 20, 0.55);
+  --plans-bg:
+    radial-gradient(80% 95% at 8% 4%, rgba(255, 110, 154, 0.6), transparent 56%),
+    radial-gradient(80% 95% at 95% 4%, rgba(134, 102, 166, 0.9), transparent 58%),
+    linear-gradient(160deg, #7c5c9c 0%, #59456f 100%);
+  --shadow-card: 0 1px 4px rgba(0, 0, 0, 0.08);
+  --shadow-purple: 0 2px 8px rgba(124, 92, 156, 0.3);
+  --shadow-sheet-up: 0 -8px 20px rgba(0, 0, 0, 0.3);
+}

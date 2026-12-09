@@ -1,0 +1,123 @@
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+  margin-bottom: var(--space-2xl);
+}
+
+.sectionToggle,
+.tabs {
+  display: grid;
+  border: 1px solid var(--color-white-02);
+  border-radius: var(--radius-pill);
+  background: var(--color-white-02);
+  padding: var(--space-xs);
+}
+
+.sectionToggle {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.tabs {
+  grid-template-columns: repeat(3, 1fr);
+  background: transparent;
+  border-color: transparent;
+  border-bottom: 2px solid var(--color-white-80);
+  border-radius: 0;
+  padding: 0;
+}
+
+.tabButton {
+  min-height: 52px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-white);
+  cursor: pointer;
+  font: inherit;
+  font-size: var(--font-size-lg);
+  line-height: var(--line-height-normal);
+  font-weight: 800;
+}
+
+.tabs .tabButton {
+  border-radius: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.tabButtonActive {
+  background: var(--color-deluge);
+}
+
+.tabs .tabButtonActive {
+  background: transparent;
+  color: var(--color-black);
+  box-shadow: inset 0 -4px 0 var(--color-black);
+}
+
+.tabButton:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 3px;
+}
+
+.list {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.savedGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-xl);
+  justify-items: center;
+  overflow: visible;
+  padding-top: var(--space-base);
+  padding-right: var(--space-md);
+}
+
+@media (max-width: 599px) {
+  .savedGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.stateText {
+  margin: var(--space-5xl) auto;
+  max-width: 420px;
+  color: var(--color-white-80);
+  text-align: center;
+  font-size: var(--font-size-lg);
+  line-height: var(--line-height-normal);
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-md);
+  margin-top: var(--space-xl);
+}
+
+.pagerButton {
+  min-height: 44px;
+  padding: 0 var(--space-lg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-pill);
+  background: var(--glass-bg);
+  color: var(--color-white);
+  cursor: pointer;
+  font: inherit;
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-normal);
+  font-weight: 800;
+}
+
+.pagerButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.pagerButton:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 3px;
+}
