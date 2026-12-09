@@ -12,6 +12,7 @@ apps/mobile/ios/
 apps/mobile/.expo/
 apps/mobile/dist/
 apps/mobile/web-build/
+apps/web/dist/
 
 # Environment variables
 .env

@@ -10,13 +10,16 @@
     "defaults"
   ],
   "scripts": {
+    "web": "yarn --cwd apps/web dev",
+    "web:build": "yarn --cwd apps/web build",
+    "web:test": "yarn --cwd apps/web test",
+    "web:type-check": "yarn --cwd apps/web type-check",
     "mobile": "yarn --cwd apps/mobile start",
     "mobile:dev": "yarn --cwd apps/mobile dev",
     "mobile:ios": "yarn --cwd apps/mobile ios",
     "mobile:android": "yarn --cwd apps/mobile android",
     "mobile:test": "yarn --cwd apps/mobile test",
     "mobile:type-check": "yarn --cwd apps/mobile type-check",
-    "web:type-check": "yarn --cwd apps/web type-check",
     "shared:type-check": "yarn --cwd packages/shared type-check",
     "codegen": "yarn --cwd packages/shared codegen"
   }
