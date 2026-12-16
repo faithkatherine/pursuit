@@ -13,17 +13,15 @@
       "screens/*": ["./screens/*"],
       "assets/*": ["../../packages/shared/assets/*"],
       "@shared/*": ["../../packages/shared/*"],
-      "@mobile/*": ["./src/*"],
+      "@mobile/*": ["./*"],
       "hooks/*": ["./hooks/*"],
       "utils/*": ["./utils/*"],
-      "types/*": ["./types/*"],
-      "constants/*": ["./constants/*"],
+      "types/*": ["../../packages/shared/types/*"],
       "themes/*": ["./themes/*"],
-      "graphql/*": ["./graphql/*"],
-      "contexts/*": ["./contexts/*"]
+      "graphql/*": ["../../packages/shared/graphql/*"]
     },
-    "typeRoots": ["../../packages/shared/types", "./types", "../../node_modules/@types"]
+    "typeRoots": ["../../packages/shared/types", "../../node_modules/@types"]
   },
-  "include": ["**/*.ts", "**/*.tsx", "types/**/*.d.ts", "../../packages/shared/types/**/*.d.ts"],
+  "include": ["**/*.ts", "**/*.tsx", "../../packages/shared/types/**/*.d.ts"],
   "exclude": ["node_modules"]
 }

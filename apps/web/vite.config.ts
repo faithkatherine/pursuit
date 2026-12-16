@@ -7,7 +7,7 @@ export default defineConfig({
   plugins: [react(), svgr()],
   resolve: {
     alias: {
-      "@web": path.resolve(__dirname, "src"),
+      "@web": path.resolve(__dirname),
       "@shared": path.resolve(__dirname, "../../packages/shared"),
       assets: path.resolve(__dirname, "../../packages/shared/assets"),
     },

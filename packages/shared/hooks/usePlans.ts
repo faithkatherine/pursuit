@@ -1,10 +1,18 @@
 import { useMutation, useQuery } from "@apollo/client";
 import {
   CAST_VOTE,
+  CREATE_GROUP_PLAN,
   CREATE_VOTER_SESSION,
   GET_GROUP_PLAN,
   GET_GROUP_PLAN_BY_SHARE_TOKEN,
   GET_MY_GROUP_PLANS,
+  ADD_EVENT_TO_BUCKET,
+  REMOVE_EVENT_FROM_BUCKET,
+  REORDER_BUCKET_EVENTS,
+  UPDATE_GROUP_PLAN_NAME,
+  OPEN_GROUP_PLAN_FOR_VOTING,
+  CLOSE_GROUP_PLAN,
+  GET_EVENT_SUGGESTIONS_FOR_GROUP_PLAN,
   GET_PAST_PLANS,
   GET_SAVED_EVENTS,
   GET_UPCOMING_PLANS,
@@ -12,6 +20,8 @@ import {
 import type {
   CastVoteMutation,
   CastVoteMutationVariables,
+  CreateGroupPlanMutation,
+  CreateGroupPlanMutationVariables,
   CreateVoterSessionMutation,
   CreateVoterSessionMutationVariables,
   GetGroupPlanByShareTokenQuery,
@@ -25,10 +35,155 @@ import type {
   GetSavedEventsQueryVariables,
   GetUpcomingPlansQuery,
   GetUpcomingPlansQueryVariables,
+  AddEventToBucketMutation,
+  AddEventToBucketMutationVariables,
+  RemoveEventFromBucketMutation,
+  RemoveEventFromBucketMutationVariables,
+  ReorderBucketEventsMutation,
+  ReorderBucketEventsMutationVariables,
+  UpdateGroupPlanNameMutation,
+  UpdateGroupPlanNameMutationVariables,
+  OpenGroupPlanForVotingMutation,
+  OpenGroupPlanForVotingMutationVariables,
+  CloseGroupPlanMutation,
+  CloseGroupPlanMutationVariables,
+  GetEventSuggestionsForGroupPlanQuery,
+  GetEventSuggestionsForGroupPlanQueryVariables,
   VoteDirectionEnum,
 } from "@shared/graphql/generated/graphql";
 
 const ITEMS_PER_PAGE = 5;
+
+export const useCreateGroupPlan = () => {
+  const [createGroupPlan, { loading, error }] = useMutation<
+    CreateGroupPlanMutation,
+    CreateGroupPlanMutationVariables
+  >(CREATE_GROUP_PLAN, { refetchQueries: ["GetMyGroupPlans"] });
+
+  return {
+    createGroupPlan: async (name?: string) => {
+      const result = await createGroupPlan({ variables: { name } });
+      return result.data?.createGroupPlan?.groupPlan ?? null;
+    },
+    loading,
+    error,
+  };
+};
+
+export const useAddEventToBucket = () => {
+  const [addEvent, { loading, error }] = useMutation<
+    AddEventToBucketMutation,
+    AddEventToBucketMutationVariables
+  >(ADD_EVENT_TO_BUCKET, {
+    refetchQueries: ["GetGroupPlan", "GetEventSuggestionsForGroupPlan"],
+  });
+  return {
+    addEvent: async (groupPlanId: string, eventId: string) => {
+      const result = await addEvent({ variables: { groupPlanId, eventId } });
+      return result.data?.addEventToBucket?.groupPlanEvent ?? null;
+    },
+    loading,
+    error,
+  };
+};
+
+export const useRemoveEventFromBucket = () => {
+  const [removeEvent, { loading, error }] = useMutation<
+    RemoveEventFromBucketMutation,
+    RemoveEventFromBucketMutationVariables
+  >(REMOVE_EVENT_FROM_BUCKET, {
+    refetchQueries: ["GetGroupPlan", "GetEventSuggestionsForGroupPlan"],
+  });
+  return {
+    removeEvent: async (groupPlanEventId: string) => {
+      await removeEvent({ variables: { groupPlanEventId } });
+    },
+    loading,
+    error,
+  };
+};
+
+export const useReorderBucketEvents = () => {
+  const [reorderEvents, { loading, error }] = useMutation<
+    ReorderBucketEventsMutation,
+    ReorderBucketEventsMutationVariables
+  >(REORDER_BUCKET_EVENTS);
+  return {
+    reorderEvents: async (groupPlanId: string, orderedIds: string[]) => {
+      const result = await reorderEvents({ variables: { groupPlanId, orderedIds } });
+      return result.data?.reorderBucketEvents?.bucketEvents ?? null;
+    },
+    loading,
+    error,
+  };
+};
+
+export const useUpdateGroupPlanName = () => {
+  const [updateName, { loading, error }] = useMutation<
+    UpdateGroupPlanNameMutation,
+    UpdateGroupPlanNameMutationVariables
+  >(UPDATE_GROUP_PLAN_NAME, {
+    refetchQueries: ["GetGroupPlan", "GetMyGroupPlans"],
+  });
+  return {
+    updateName: async (groupPlanId: string, name: string) => {
+      await updateName({ variables: { groupPlanId, name } });
+    },
+    loading,
+    error,
+  };
+};
+
+export const useOpenGroupPlanForVoting = () => {
+  const [openForVoting, { loading, error }] = useMutation<
+    OpenGroupPlanForVotingMutation,
+    OpenGroupPlanForVotingMutationVariables
+  >(OPEN_GROUP_PLAN_FOR_VOTING, {
+    refetchQueries: ["GetGroupPlan", "GetMyGroupPlans"],
+  });
+  return {
+    openForVoting: async (groupPlanId: string) => {
+      await openForVoting({ variables: { groupPlanId } });
+    },
+    loading,
+    error,
+  };
+};
+
+export const useCloseGroupPlan = () => {
+  const [closePlan, { loading, error }] = useMutation<
+    CloseGroupPlanMutation,
+    CloseGroupPlanMutationVariables
+  >(CLOSE_GROUP_PLAN, {
+    refetchQueries: ["GetGroupPlan", "GetMyGroupPlans"],
+  });
+  return {
+    closePlan: async (groupPlanId: string) => {
+      await closePlan({ variables: { groupPlanId } });
+    },
+    loading,
+    error,
+  };
+};
+
+export const useEventSuggestionsForGroupPlan = (
+  groupPlanId?: string,
+  date?: string,
+) => {
+  const { data, loading, error, refetch } = useQuery<
+    GetEventSuggestionsForGroupPlanQuery,
+    GetEventSuggestionsForGroupPlanQueryVariables
+  >(GET_EVENT_SUGGESTIONS_FOR_GROUP_PLAN, {
+    variables: { groupPlanId: groupPlanId ?? "", date },
+    skip: !groupPlanId,
+  });
+  return {
+    suggestions: data?.eventSuggestionsForGroupPlan ?? [],
+    loading,
+    error,
+    refetch,
+  };
+};
 
 type MyPlansTab = "upcoming" | "past" | "saved";
 

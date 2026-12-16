@@ -238,7 +238,7 @@ export default function GroupPlanVoting() {
             <View style={[styles.card, styles.nextCard]}>
               {bucketEvents[currentIndex + 1].event?.image && (
                 <Image
-                  source={{ uri: bucketEvents[currentIndex + 1].event.image }}
+                  source={{ uri: bucketEvents[currentIndex + 1].event.image ?? undefined }}
                   style={styles.cardImage}
                 />
               )}

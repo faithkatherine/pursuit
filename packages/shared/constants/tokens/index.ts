@@ -8,7 +8,6 @@ export {
   lineHeights,
   letterSpacing,
   typography,
-  webTypography,
 } from "./typography";
 export type {
   FontFamily,
